@@ -85,3 +85,17 @@ PYTHONPATH=src python -m zap.cli send --file prompt.txt --target dry_run
 ## MCP Server Tools (`zap`)
 
 `pack`, `unpack`, `check`, `cmp`, `send`, `cfgs`, `stats`, `hooks` — ready-to-use configs for Claude, Cursor, Gemini CLI, Windsurf, and Antigravity are in [agent-configs/](agent-configs/).
+
+## Tech Stack & How It Was Built
+
+Built from scratch using **pure Python standard library (`0` mandatory third-party dependencies)** so it runs anywhere with <30 ms startup latency:
+
+| Component | Technology & Implementation Details | Source |
+| --- | --- | --- |
+| **Lossless Codec (`ZAP-1`)** | Greedy substring & n-gram miner, prefix-free alias table (`§0`..`§Z`, `§_00`..`§_ZZ`), structural JSON minifier/restorer (`J2`/`J4`), `SHA-256` round-trip check (`hashlib`), and Token Guard | [codec.py](src/zap/codec.py), [lexicon.py](src/zap/lexicon.py) |
+| **Semantic AI-DSL** | Multi-pass regex masking (`re`) for code blocks, URLs, paths, quotes, identifiers & numbers plus negation/constraint preservation checks | [semantic.py](src/zap/semantic.py) |
+| **Token Counter** | Calibrated BPE pre-tokenizer (`bpe-heuristic-v1`) with automatic `tiktoken` (`o200k_base` / `cl100k_base`) integration when installed | [tokenizer.py](src/zap/tokenizer.py) |
+| **Streaming Background Proxy** | Multithreaded HTTP/1.1 reverse proxy (`http.server.ThreadingHTTPServer` + `http.client`) with chunked SSE streaming (`read1`) for OpenAI, Anthropic, and Gemini APIs + HTML/JS live dashboard | [proxy.py](src/zap/proxy.py) |
+| **MCP Stdio Server** | Pure JSON-RPC 2.0 server (`sys.stdin`/`sys.stdout`) implementing Model Context Protocol (`2024-11-05`) tools & resources | [mcp_server.py](src/zap/mcp_server.py) |
+| **Hooks, CLI & Adapters** | `argparse` CLI, multi-agent config generators, and `PreToolUse` lifecycle hook handler | [cli.py](src/zap/cli.py), [hooks_handler.py](src/zap/hooks_handler.py), [adapters.py](src/zap/adapters.py) |
+| **Testing & CI** | 17 automated `unittest` cases (codec fuzzing, subprocess MCP stdio, hook execution, live TCP proxy & SSE streaming) + GitHub Actions matrix across Linux & Windows (Python 3.10–3.12) | [tests/](tests/), [ci.yml](.github/workflows/ci.yml) |
