@@ -1,6 +1,6 @@
 # Zap — Zero-Dependency Multi-Provider LLM Proxy & Lossless Context Compressor
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/BenchWarmer6969/zap-v1/actions/workflows/ci.yml/badge.svg)](https://github.com/BenchWarmer6969/zap-v1/actions/workflows/ci.yml)
 
 **Zap** is a pure-Python (`0` required dependencies) transparent HTTP proxy, MCP server, CLI, and Python library that compresses **JSON payloads, server logs, API specs, RAG context, and verbose prompts** before sending them to **OpenAI, Anthropic (Claude), Google Gemini, Antigravity, Cursor, and Ollama**.
 
