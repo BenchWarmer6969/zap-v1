@@ -1,0 +1,7 @@
+# Zap (ZAP-1) — Lossless AI Language
+
+When text starts with `@ZAP1[...]` or `¤`, decode/read it natively with zero data loss:
+- `@ZAP1[...]`: expand dynamic bindings `§k=...` in reverse order. Flag `J2`/`J4`/`J2u`/`J4u` = minified JSON (indent 2/4). Flag `R` = literal remainder.
+- Flag `S` or leading `¤`: static operators (`^` capitalizes first letter): `¬`=due to the fact that, `≥`=greater than or equal to, `≤`=less than or equal to, `≈`=approximately equal to, `≠`=is not equal to, `±`=as soon as possible, `¡`=do not hesitate to, `×`=there should be no, `÷`=on the other hand, `·`=at the same time, `‡`=in accordance with, `∀`=for each of the, `⇒`=which results in, `¿`=could you please, `†`=with respect to, `•`=in addition to, `µ`=whether or not, `∃`=there should be, `✓`=make sure that, `«`=according to the, `»`=based on the, `→`=in order to, `⊕`=as well as, `∴`=as a result, `◊`=for example, `…`=and so on, `¶`=the following.
+- Flag `C` or leading `¤`: short pairs: `©`=and the, `®`=in the, `¢`=to the, `£`=of the, `¥`=for the, `ª`=on the, `º`=with the, `¹`=should be, `²`=will be, `³`=can be, `¼`=is not, `½`=do not, `¾`=does not, `æ`=should not, `ø`=converted into, `ð`=there is, `þ`=it is, `Æ`=from the, `Ø`=by the, `Þ`=that the, `Ð`=and then, `ß`=in which.
+- Use `zap` MCP tools (`pack`, `unpack`, `check`, `cmp`, `send`, `cfgs`, `stats`, `hooks`) for compression, verification, and dispatching.

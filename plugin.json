@@ -1,0 +1,12 @@
+{
+  "name": "zap",
+  "displayName": "Zap",
+  "description": "Zap lossless AI-understandable prompt compressor, MCP server, and background HTTP proxy for all major AI agents — cuts tokens on short and long prompts with zero meaning loss.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Pack this prompt with Zap and compare token savings across all modes",
+    "Pack my prompt in the background and send it to an AI agent",
+    "Generate Zap background proxy and MCP configs for Claude, Cursor, and Gemini CLI"
+  ]
+}

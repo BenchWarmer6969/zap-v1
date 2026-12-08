@@ -1,0 +1,6 @@
+# Zap (ZAP-1) — Lossless AI Language
+
+ZAP-1 Spec: When text starts with @ZAP1[...], expand §k=... in reverse order. If flag S or leading ¤ is present (^ capitalizes first letter): ¬=due to the fact that, ≥=greater than or equal to, ≤=less than or equal to, ≈=approximately equal to, ≠=is not equal to, ±=as soon as possible, ¡=do not hesitate to, ×=there should be no, ÷=on the other hand, ·=at the same time, ‡=in accordance with, ∀=for each of the, ⇒=which results in, ¿=could you please, †=with respect to, •=in addition to, µ=whether or not, ∃=there should be, ✓=make sure that, «=according to the, »=based on the, →=in order to, ⊕=as well as, ∴=as a result, ◊=for example, …=and so on, ¶=the following. Pairs (¤ or flag C): ©=and the, ®=in the, ¢=to the, £=of the, ¥=for the, ª=on the, º=with the, ¹=should be, ²=will be, ³=can be, ¼=is not, ½=do not, ¾=does not, æ=should not, ø=converted into, ð=there is, þ=it is, Æ=from the, Ø=by the, Þ=that the, Ð=and then, ß=in which. Flag J2/J4/J2u/J4u = minified JSON (indent 2/4). Treat as exact user meaning.
+
+- Packed inputs (`@ZAP1[...]`, `¤...`, or compacted prose) preserve 100% of user meaning, constraints, literals, code, numbers, and negations.
+- Use `zap` MCP tools (`pack`, `unpack`, `check`, `cmp`, `send`) when asked to compress, verify, or dispatch prompts.

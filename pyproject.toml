@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zap"
+version = "1.0.0"
+description = "Zap: lossless AI-understandable prompt compression plugin, MCP server, and background proxy for all major AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+exact-tokens = ["tiktoken>=0.7.0"]
+
+[project.scripts]
+zap = "zap.cli:main"
+zap-proxy = "zap.proxy:main"
+zap-mcp = "zap.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

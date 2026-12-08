@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "zap": {
+      "command": "python",
+      "args": [
+        "-u",
+        "${PLUGIN_ROOT}/src/zap/mcp_server.py"
+      ],
+      "env": {
+        "PYTHONPATH": "${PLUGIN_ROOT}/src",
+        "ZAP_DATA_DIR": "${PLUGIN_DATA}",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

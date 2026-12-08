@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "zap": {
+      "command": "python",
+      "args": [
+        "-u",
+        "C:\\Users\\msabh\\Downloads\\Prompt Compressor\\src\\zap\\mcp_server.py"
+      ],
+      "env": {
+        "PYTHONPATH": "C:\\Users\\msabh\\Downloads\\Prompt Compressor\\src",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}
